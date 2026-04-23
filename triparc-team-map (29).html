@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripArc · Andersen Team Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #0d5c3a;
+  --green-light: #e8f5ee;
+  --green-mid: #1a7a4e;
+  --yellow: #f5c518;
+  --yellow-light: #fffbea;
+  --yellow-dark: #b8940e;
+  --gray-50: #fafafa;
+  --gray-100: #f4f4f4;
+  --gray-200: #e8e8e8;
+  --gray-300: #d0d0d0;
+  --gray-400: #a0a0a0;
+  --gray-500: #6b6b6b;
+  --gray-700: #2d2d2d;
+  --gray-900: #111;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--gray-100);
+  color: var(--gray-900);
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--gray-200);
+  padding: 0 32px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left { display: flex; align-items: center; gap: 20px; }
+
+.logo-ta {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--green);
+  letter-spacing: -0.3px;
+}
+
+.logo-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--gray-200);
+}
+
+.logo-and {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12px;
+  color: #f5c518;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--gray-500);
+  font-family: var(--mono);
+}
+
+.live-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.count-badge {
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--gray-500);
+  font-family: var(--mono);
+}
+
+/* CONTROLS */
+.controls {
+  padding: 12px 32px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: #fff;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.search-wrap { position: relative; }
+.search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--gray-400); }
+.search-input {
+  padding: 7px 12px 7px 32px;
+  border: 1px solid var(--gray-200);
+  border-radius: 20px;
+  font-family: var(--font);
+  font-size: 13px;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  outline: none;
+  width: 220px;
+  transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--green); background: #fff; }
+
+.filter-wrap { display: flex; gap: 4px; }
+.filter-btn {
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--gray-200);
+  background: transparent;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--gray-500);
+  transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--gray-400); color: var(--gray-700); }
+.filter-btn.active { background: var(--gray-900); color: #fff; border-color: var(--gray-900); }
+.filter-btn.active-adx { background: var(--green); color: #fff; border-color: var(--green); }
+.filter-btn.active-dmx { background: #2c5282; color: #fff; border-color: #2c5282; }
+.filter-btn.active-tmt { background: #7b2d2d; color: #fff; border-color: #7b2d2d; }
+.filter-btn.active-fms { background: #2a7a6a; color: #fff; border-color: #2a7a6a; }
+
+.btn-add {
+  margin-left: auto;
+  padding: 6px 14px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s;
+}
+.btn-add:hover { background: var(--green-mid); }
+
+.btn-export {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--gray-600);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s;
+}
+.btn-export:hover { border-color: var(--gray-400); color: var(--gray-900); }
+
+/* MAIN */
+.map-container { padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; }
+
+/* PLATFORM ROW */
+.platform-row {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.platform-header {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.platform-header.adx { background: var(--green); }
+.platform-header.dmx { background: #2c5282; }
+.platform-header.tmt { background: #7b2d2d; }
+.platform-header.fms { background: #2a7a6a; }
+.platform-header.unassigned { background: var(--gray-500); }
+
+.platform-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.5px;
+  font-family: var(--mono);
+}
+
+.platform-stakeholder {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  font-family: var(--font);
+}
+
+.platform-count {
+  margin-left: auto;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-family: var(--mono);
+}
+
+.platform-toggle { color: rgba(255,255,255,0.5); font-size: 11px; margin-left: 4px; transition: transform 0.2s; }
+.platform-toggle.collapsed { transform: rotate(-90deg); }
+
+.platform-body {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+/* TEAM COLUMN */
+.team-col {
+  min-width: 0;
+  width: 100%;
+}
+
+.team-vertical-tag {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--gray-400);
+  background: var(--gray-100);
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  padding: 1px 6px;
+  display: inline-block;
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.team-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+
+.team-cards { display: flex; flex-direction: column; gap: 4px; }
+
+.member-card.multi-team {
+  background: #f5f5f5;
+}
+/* MEMBER CARD */
+.member-card {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.member-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.member-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-left: 34px;
+}
+.member-card:hover {
+  border-color: var(--gray-400);
+  background: #fff;
+}
+.member-card.leaving {
+  opacity: 0.5;
+  border-style: dashed;
+}
+
+
+/* TripArc card */
+.member-card.triparc {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+.member-card.triparc:hover {
+  background: #d4eddf;
+}
+
+.member-avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+  font-family: var(--mono);
+}
+
+.member-info { flex: 1; min-width: 0; }
+.member-name {
+  font-size: 11px; font-weight: 500;
+  color: var(--gray-900);
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.3;
+}
+.member-role {
+  font-size: 10px; color: var(--gray-400);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.also-tag {
+  font-size: 9px;
+  background: var(--gray-100);
+  color: var(--gray-400);
+  border: 1px solid var(--gray-200);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-family: var(--mono);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.multi-tag {
+  font-size: 9px;
+  background: var(--yellow);
+  color: var(--yellow-dark);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-family: var(--mono);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ta-tag {
+  font-size: 9px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 3px;
+  padding: 1px 4px;
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+/* POPUP */
+.popup {
+  display: none;
+  position: fixed;
+  background: var(--gray-900);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  width: 230px;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+}
+.popup.visible { display: block; }
+.popup-name { font-size: 13px; font-weight: 600; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.popup-row { display: flex; gap: 8px; margin-bottom: 4px; align-items: flex-start; }
+.popup-label { font-size: 10px; color: rgba(255,255,255,0.4); font-family: var(--mono); width: 60px; flex-shrink: 0; padding-top: 1px; }
+.popup-val { font-size: 11px; color: rgba(255,255,255,0.85); flex: 1; }
+.popup-badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 9px; font-family: var(--mono); font-weight: 500; }
+.pb-green { background: var(--green); color: #fff; }
+.pb-yellow { background: var(--yellow); color: var(--yellow-dark); }
+.popup-warning { font-size: 10px; color: var(--yellow); margin-top: 4px; }
+
+/* MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 500;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(2px);
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  width: 460px; max-width: 95vw; max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; color: var(--gray-900); }
+.form-row { margin-bottom: 14px; }
+.form-label { font-size: 11px; font-weight: 500; color: var(--gray-500); margin-bottom: 4px; display: block; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.5px; }
+.form-input, .form-select {
+  width: 100%; padding: 8px 10px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+  font-family: var(--font); font-size: 13px;
+  color: var(--gray-900); background: #fff;
+  outline: none; transition: border-color 0.2s;
+}
+.form-input:focus, .form-select:focus { border-color: var(--green); }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.form-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray-700); cursor: pointer; margin-bottom: 14px; }
+.form-check input { width: 15px; height: 15px; accent-color: var(--green); }
+.modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; border-top: 1px solid var(--gray-200); padding-top: 16px; }
+.btn-save { padding: 8px 20px; background: var(--green); color: #fff; border: none; border-radius: var(--radius); font-family: var(--font); font-size: 13px; font-weight: 500; cursor: pointer; }
+.btn-save:hover { background: var(--green-mid); }
+.btn-cancel { padding: 8px 16px; background: transparent; color: var(--gray-500); border: 1px solid var(--gray-200); border-radius: var(--radius); font-family: var(--font); font-size: 13px; cursor: pointer; }
+.btn-cancel:hover { border-color: var(--gray-400); color: var(--gray-700); }
+.btn-delete { padding: 8px 16px; background: transparent; color: #c0392b; border: 1px solid #f5c5c0; border-radius: var(--radius); font-family: var(--font); font-size: 13px; cursor: pointer; margin-right: auto; }
+.btn-delete:hover { background: #fef0ee; }
+
+/* ALSO-IN section */
+.also-in-wrap { margin-bottom: 14px; }
+.also-in-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.also-in-pill {
+  padding: 3px 10px; border-radius: 20px;
+  border: 1px solid var(--gray-200); background: var(--gray-50);
+  font-size: 11px; color: var(--gray-700); cursor: pointer;
+  display: flex; align-items: center; gap: 4px;
+}
+.also-in-pill.active { background: var(--yellow-light); border-color: var(--yellow-dark); color: var(--yellow-dark); }
+.also-in-pill .pill-x { font-size: 10px; color: var(--gray-400); }
+
+/* ARCHIVE */
+.archive-section {
+  margin: 0 32px 24px;
+  border: 1px dashed var(--gray-300);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #fafafa;
+}
+.archive-header {
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; user-select: none;
+}
+.archive-title { font-size: 12px; font-weight: 500; color: var(--gray-400); font-family: var(--mono); }
+.archive-count { font-size: 11px; color: var(--gray-300); font-family: var(--mono); }
+.archive-toggle { margin-left: auto; font-size: 10px; color: var(--gray-300); transition: transform 0.2s; }
+.archive-toggle.open { transform: rotate(180deg); }
+.archive-body { padding: 10px 14px; display: none; flex-wrap: wrap; gap: 6px; }
+.archive-body.open { display: flex; }
+.archive-card {
+  display: flex; align-items: center; gap: 7px;
+  background: var(--gray-100); border: 1px solid var(--gray-200);
+  border-radius: var(--radius); padding: 5px 9px;
+  opacity: 0.6; cursor: default;
+}
+.archive-card:hover { opacity: 0.85; }
+.archive-av {
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; font-weight: 600; color: #fff;
+  filter: grayscale(60%);
+}
+.archive-info { }
+.archive-name { font-size: 11px; font-weight: 500; color: var(--gray-500); }
+.archive-meta { font-size: 10px; color: var(--gray-300); }
+
+/* HIGHLIGHT */
+.member-card.search-match {
+  border: 2.5px solid var(--yellow) !important;
+  background: var(--gray-50) !important;
+}
+.member-card.highlighted {
+  border-color: var(--yellow) !important;
+  box-shadow: 0 0 0 2px var(--yellow);
+  animation: highlight-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes highlight-pulse {
+  from { box-shadow: 0 0 0 1px var(--yellow); }
+  to { box-shadow: 0 0 0 3px var(--yellow); }
+}
+
+.team-col-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: nowrap;
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+.team-col-platform {
+  font-size: 9px;
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.team-col-sep {
+  font-size: 9px;
+  color: var(--gray-300);
+  font-family: var(--mono);
+}
+.team-col-vertical {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--gray-400);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.team-col-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.member-card.archived-card {
+  opacity: 0.35;
+  filter: grayscale(60%);
+}
+.card-edit-btn {
+  opacity: 0;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: transparent;
+  border: 1px solid var(--gray-200);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+  transition: all 0.15s;
+  padding: 0;
+}
+.card-edit-btn:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.member-card:hover .member-card.archived-card {
+  opacity: 0.35;
+  filter: grayscale(60%);
+}
+.card-edit-btn {
+  opacity: 1;
+}
+.empty-team {
+  border: 1px dashed var(--gray-200);
+  border-radius: var(--radius);
+  padding: 10px;
+  text-align: center;
+  font-size: 10px;
+  color: var(--gray-300);
+  font-family: var(--mono);
+}
+
+.platform-collapsed .platform-body { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <span class="logo-ta">TripArc</span>
+    <div class="logo-sep"></div>
+    <span class="logo-and">Andersen</span>
+  </div>
+  <div class="header-right">
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <span id="liveClock"></span>
+    </div>
+    <div class="count-badge" id="totalCount">— members</div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="search-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input class="search-input" id="searchInput" placeholder="Search name or role…" oninput="handleSearch(this.value)" autocomplete="off">
+  </div>
+  <div class="filter-wrap">
+    <button class="filter-btn active" data-filter="ALL" onclick="setFilter('ALL',this)">All</button>
+    <button class="filter-btn" data-filter="ADX" onclick="setFilter('ADX',this)">ADX</button>
+    <button class="filter-btn" data-filter="DMX" onclick="setFilter('DMX',this)">DMX</button>
+    <button class="filter-btn" data-filter="TMT" onclick="setFilter('TMT',this)">TMT</button>
+    <button class="filter-btn" data-filter="FMS" onclick="setFilter('FMS',this)">FMS</button>
+  </div>
+  <button class="btn-export" onclick="exportCSV()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    Export
+  </button>
+  <label class="btn-export" style="cursor:pointer" title="Import CSV">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Import
+    <input type="file" accept=".csv,.json" style="display:none" onchange="importFile(event)">
+  </label>
+  <button class="btn-add" onclick="openModal()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Add member
+  </button>
+</div>
+
+<div class="map-container" id="mapContainer"></div>
+
+<div class="archive-section" id="archiveSection">
+  <div class="archive-header" onclick="toggleArchive()">
+    <span style="font-size:12px;color:var(--gray-300)">▪</span>
+    <span class="archive-title">Archive</span>
+    <span class="archive-count" id="archiveCount"></span>
+    <span class="archive-toggle" id="archiveToggle">▾</span>
+  </div>
+  <div class="archive-body" id="archiveBody"></div>
+</div>
+
+<div class="popup" id="popup"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle">Add team member</div>
+    <div class="form-row">
+      <label class="form-label">Full name</label>
+      <input class="form-input" id="f-name" placeholder="First Last">
+    </div>
+    <div class="form-row">
+      <label class="form-label">Role</label>
+      <input class="form-input" id="f-role" placeholder="e.g. QA Engineer">
+    </div>
+    <div class="form-row-2">
+      <div>
+        <label class="form-label">Platform</label>
+        <select class="form-select" id="f-platform">
+          <option value="">— unassigned —</option>
+          <option value="ADX">ADX</option>
+          <option value="DMX">DMX</option>
+          <option value="TMT">TMT</option>
+          <option value="FMS">FMS</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Type</label>
+        <select class="form-select" id="f-type">
+          <option value="andersen">Andersen</option>
+          <option value="triparc">TripArc</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row-2">
+      <div>
+        <label class="form-label">Vertical</label>
+        <input class="form-input" id="f-vertical" placeholder="e.g. Hotel">
+      </div>
+      <div>
+        <label class="form-label">Team</label>
+        <input class="form-input" id="f-team" placeholder="e.g. Phoenix">
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Stakeholder (TripArc contact)</label>
+      <input class="form-input" id="f-stakeholder" placeholder="e.g. Rochelle">
+    </div>
+    <div class="also-in-wrap">
+      <label class="form-label">Also in teams (multi-team)</label>
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        <input class="form-input" id="f-also-input" placeholder="Team name…" style="flex:1">
+        <button onclick="addAlsoIn()" style="padding:6px 12px;background:var(--gray-100);border:1px solid var(--gray-200);border-radius:var(--radius);font-family:var(--font);font-size:12px;cursor:pointer;">Add</button>
+      </div>
+      <div class="also-in-list" id="f-also-list"></div>
+    </div>
+    <div class="form-row-2">
+      <div>
+        <label class="form-label">Start date</label>
+        <input class="form-input" id="f-start" type="date">
+      </div>
+      <div>
+        <label class="form-label">Stop date</label>
+        <input class="form-input" id="f-stop" type="date">
+      </div>
+    </div>
+    <div class="form-row">
+      <label class="form-label">Location</label>
+      <input class="form-input" id="f-location" placeholder="Country">
+    </div>
+    <label class="form-check">
+      <input type="checkbox" id="f-leaving"> Marked as leaving
+    </label>
+    <div class="modal-actions">
+      <button class="btn-delete" id="btnDelete" onclick="deleteMember()" style="display:none">Delete member</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveMember()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'triparc_team_map_v4';
+
+const DEFAULT_DATA = [
+  {name:"Aliaksei Chaban",role:"Lead QA Engineer",platform:"ADX",vertical:"",team:"Regression Team",type:"andersen",stakeholder:"Rochelle",location:"Poland",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Pavel Ablavatski",role:"QA Engineer",platform:"ADX",vertical:"",team:"Regression Team",type:"andersen",stakeholder:"Rochelle",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Viktoria Melgui",role:"QA Engineer",platform:"ADX",vertical:"",team:"Regression Team",type:"andersen",stakeholder:"Rochelle",location:"Georgia",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Sviatlana Silich",role:"QA Engineer",platform:"ADX",vertical:"",team:"Regression Team",type:"andersen",stakeholder:"Rochelle",location:"Poland",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Alexandru Andronovici",role:"AQA Engineer",platform:"ADX",vertical:"",team:"AQA",type:"andersen",stakeholder:"Rochelle",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Goychak Musayeva",role:"AQA Engineer",platform:"ADX",vertical:"",team:"AQA",type:"andersen",stakeholder:"Rochelle",location:"Azerbaijan",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Istvan Toth",role:"Product Owner",platform:"ADX",vertical:"",team:"Phoenix",type:"andersen",stakeholder:"Rochelle",location:"Hungary",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Viktoryia Zakharova",role:"QA Engineer",platform:"ADX",vertical:"",team:"Phoenix",type:"andersen",stakeholder:"Rochelle",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Volha Mikhno-Shakina",role:"QA Engineer",platform:"ADX",vertical:"",team:"Phoenix",type:"andersen",stakeholder:"Rochelle",location:"Georgia",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Katsiaryna Kul",role:"Lead QA Engineer",platform:"ADX",vertical:"",team:"Podzilla",type:"andersen",stakeholder:"Rochelle",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:["Phoenix","Binary Brains"]},
+  {name:"Oleksandra Zelyk",role:"QA Engineer",platform:"ADX",vertical:"",team:"Podzilla",type:"andersen",stakeholder:"Rochelle",location:"Ukraine",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Yauheni Machys",role:"QA Engineer",platform:"ADX",vertical:"Air",team:"Air",type:"andersen",stakeholder:"Nicholas",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Denis Tsikhanovich",role:"Full-Stack Developer",platform:"ADX",vertical:"Air",team:"Air",type:"andersen",stakeholder:"Nicholas",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Yauhen Khramtsevich",role:"Lead QA Engineer",platform:"ADX",vertical:"Hotel",team:"Hotel",type:"andersen",stakeholder:"Nicholas",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:["Air"]},
+  {name:"Stefan Nikolic",role:"QA Engineer",platform:"ADX",vertical:"Hotel",team:"Hotel",type:"andersen",stakeholder:"Nicholas",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Pavlo Olenych",role:"Senior Angular Developer",platform:"ADX",vertical:"Hotel",team:"Hotel",type:"andersen",stakeholder:"Nicholas",location:"Ukraine",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Vakhtang Ghrubelashvili",role:"Full-Stack Developer",platform:"ADX",vertical:"Hotel",team:"Hotel",type:"andersen",stakeholder:"Nicholas",location:"Azerbaijan",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Hanna Solovei",role:"QA Engineer",platform:"ADX",vertical:"Hotel",team:"Hotel",type:"andersen",stakeholder:"Nicholas",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Maria Limontova",role:"Full-Stack Developer",platform:"ADX",vertical:"Cruise",team:"Tech Titans",type:"andersen",stakeholder:"Jason",location:"Lithuania",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Anastasia Denisyuk",role:"Product Owner",platform:"ADX",vertical:"Cruise",team:"Tech Titans",type:"andersen",stakeholder:"Jason",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Ilia Gerashchenko",role:"QA Engineer",platform:"ADX",vertical:"Cruise",team:"Tech Titans",type:"andersen",stakeholder:"Jason",location:"Georgia",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Elene Ramishvili",role:"QA Engineer",platform:"ADX",vertical:"Cruise",team:"Tech Titans",type:"andersen",stakeholder:"Jason",location:"Georgia",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Anton Harnik",role:"Full-Stack Developer",platform:"ADX",vertical:"Itinerary",team:"CondorSquad",type:"andersen",stakeholder:"Rochelle",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Khrystyna Batalina",role:"QA Analyst",platform:"ADX",vertical:"Itinerary",team:"CondorSquad",type:"andersen",stakeholder:"Rochelle",location:"Ukraine",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+    {name:"Sherzod Khojiakhmedov",role:"Full-Stack Developer",platform:"ADX",vertical:"Itinerary",team:"CondorSquad",type:"andersen",stakeholder:"Rochelle",location:"Uzbekistan",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Aleksandr Mandrik",role:"Senior .NET Developer",platform:"ADX",vertical:"Ground",team:"Argonauts",type:"andersen",stakeholder:"Jason",location:"Ukraine",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Dary Savelyev",role:".NET Developer",platform:"ADX",vertical:"Ground",team:"Argonauts",type:"andersen",stakeholder:"Jason",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Maryna Yukhneuskaya",role:"Lead QA Engineer",platform:"ADX",vertical:"Ground",team:"Argonauts",type:"andersen",stakeholder:"Jason",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Matanat Aliyeva",role:"Business Analyst",platform:"ADX",vertical:"Ground",team:"Argonauts",type:"andersen",stakeholder:"Jason",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:["Fates"]},
+  {name:"Emil Abazov",role:"Product Owner",platform:"ADX",vertical:"Insurance · Ground",team:"Fates",type:"andersen",stakeholder:"Jason",location:"Azerbaijan",startDate:"",stopDate:"",leaving:false,alsoIn:["Argonauts"]},
+  {name:"Nata Sujashvili",role:"Product Owner",platform:"ADX",vertical:"Insurance · Ground",team:"Fates",type:"andersen",stakeholder:"Jason",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Murad Aghakishiyev",role:"Senior Angular Developer",platform:"ADX",vertical:"Insurance · Ground",team:"Fates",type:"andersen",stakeholder:"Jason",location:"Azerbaijan",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Daryna Strokan",role:"UX/UI Designer",platform:"ADX",vertical:"Insurance · Ground",team:"Fates",type:"andersen",stakeholder:"Jason",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Tatsiana Dralava",role:"QA Engineer",platform:"ADX",vertical:"Insurance · Ground",team:"Fates",type:"andersen",stakeholder:"Jason",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Ilaha Aghayeva",role:"DBA",platform:"ADX",vertical:"",team:"DBA",type:"andersen",stakeholder:"",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"__placeholder__Binary Brains",role:"",platform:"ADX",vertical:"",team:"Binary Brains",type:"andersen",stakeholder:"",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[],placeholder:true},
+  {name:"Anastasiia Malytska",role:"QA Engineer",platform:"DMX",vertical:"DMX",team:"Mandalorians",type:"andersen",stakeholder:"Alex",location:"Ukraine",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Ihar Rudzeu",role:"Lead QA Engineer",platform:"DMX",vertical:"DMX",team:"Mandalorians",type:"andersen",stakeholder:"Alex",location:"Poland",startDate:"",stopDate:"",leaving:false,alsoIn:["Skywalkers"]},
+  {name:"Vadym Stoika",role:"QA Engineer",platform:"DMX",vertical:"DMX",team:"Mandalorians",type:"andersen",stakeholder:"Alex",location:"Ukraine",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Ali Gajaliyev",role:"QA Engineer",platform:"DMX",vertical:"DMX",team:"Skywalkers",type:"andersen",stakeholder:"Alex",location:"Azerbaijan",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Daniil Chubau",role:"Scrum Master / PM",platform:"TMT",vertical:"",team:"Excelsior",type:"andersen",stakeholder:"Leo",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:["McPod","No Blockers","Morcilla","Aurelion","HERO"]},
+  {name:"Yulia Savitskaya",role:"QA Lead",platform:"TMT",vertical:"TMT",team:"Excelsior",type:"andersen",stakeholder:"Leo",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:["Morcilla","Aurelion"]},
+  {name:"Ulvi Adilov",role:"Full-Stack Developer",platform:"TMT",vertical:"TMT",team:"Excelsior",type:"andersen",stakeholder:"Leo",location:"Azerbaijan",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Mikita Viarbila",role:"Senior Angular Developer",platform:"TMT",vertical:"TMT",team:"Excelsior",type:"andersen",stakeholder:"Leo",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Andrei Daniliuk",role:"Full-Stack Developer",platform:"TMT",vertical:"TMT",team:"Excelsior",type:"andersen",stakeholder:"Leo",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Palina Patsankova",role:"Lead AQA Engineer",platform:"TMT",vertical:"",team:"TMT AQA",type:"andersen",stakeholder:"Leo",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Aliaksandr Zhyhunou",role:"AQA Engineer",platform:"TMT",vertical:"",team:"TMT AQA",type:"andersen",stakeholder:"Leo",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Natallia Varonka",role:"AQA Engineer",platform:"TMT",vertical:"",team:"TMT AQA",type:"andersen",stakeholder:"Leo",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Kaisar Bekbolat",role:"Full-Stack Developer",platform:"TMT",vertical:"TMT",team:"McPod",type:"andersen",stakeholder:"Leo",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Kanstantsin Khatsiankou",role:"Lead QA Engineer",platform:"TMT",vertical:"TMT",team:"McPod",type:"andersen",stakeholder:"Leo",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:["No Blockers"]},
+  {name:"Leonid Sozinov",role:"QA Engineer",platform:"TMT",vertical:"TMT",team:"McPod",type:"andersen",stakeholder:"Leo",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Maksim Miliukhou",role:"QA Engineer",platform:"TMT",vertical:"TMT",team:"No Blockers",type:"andersen",stakeholder:"Leo",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Sayyar Heydarov",role:"QA Engineer",platform:"TMT",vertical:"TMT",team:"Morcilla",type:"andersen",stakeholder:"Leo",location:"Azerbaijan",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Mikhail Artsiomau",role:"Full-Stack Developer",platform:"TMT",vertical:"TMT",team:"Aurelion",type:"andersen",stakeholder:"Leo",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Khayal Khudiyev",role:"QA Engineer",platform:"TMT",vertical:"TMT",team:"Aurelion",type:"andersen",stakeholder:"Leo",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Dinara Karimova",role:"QA Engineer",platform:"TMT",vertical:"TMT",team:"Aurelion",type:"andersen",stakeholder:"Leo",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Uladzislau Linevich",role:"Full-Stack Developer",platform:"TMT",vertical:"TMT",team:"HERO",type:"andersen",stakeholder:"Leo",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Vadzim Linevich",role:"Full-Stack Developer",platform:"TMT",vertical:"TMT",team:"HERO",type:"andersen",stakeholder:"Leo",location:"",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Anastasiia Novosolova",role:"QA Engineer",platform:"FMS",vertical:"FMS",team:"FMS",type:"andersen",stakeholder:"Rochelle",location:"Belarus",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+  {name:"Kamila Tupalo",role:"AQA Engineer",platform:"FMS",vertical:"FMS",team:"FMS",type:"andersen",stakeholder:"Rochelle",location:"Ukraine",startDate:"",stopDate:"",leaving:false,alsoIn:[]},
+];
+
+const PLATFORM_COLORS = {ADX:'adx',DMX:'dmx',TMT:'tmt',FMS:'fms','':`unassigned`};
+const PLATFORM_LABELS = {ADX:'ADX Platform',DMX:'DMX Platform',TMT:'TMT Platform',FMS:'FMS Platform','':'Cross-team & Unassigned'};
+
+let DATA = [];
+let activeFilter = 'ALL';
+let searchTerm = '';
+let editingIndex = -1;
+let alsoInList = [];
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        DATA = parsed;
+        return;
+      }
+    }
+  } catch(e) {}
+  DATA = DEFAULT_DATA.map(d => ({...d}));
+  saveData();
+}
+
+function saveData() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DATA)); } catch(e) {}
+}
+
+function isArchived(m) {
+  if (!m.stopDate) return false;
+  const stop = new Date(m.stopDate);
+  stop.setHours(23,59,59);
+  return stop < new Date();
+}
+
+function nameToColor(name) {
+  const palette = ['#2d6a4f','#40916c','#1b4332','#2c5282','#2b6cb0','#744210','#7b2d2d','#553c9a','#065f46','#1e40af','#6b4c11','#3c366b'];
+  let h = 0;
+  for (let i=0;i<name.length;i++) h = (h*31+name.charCodeAt(i))&0xffffffff;
+  return palette[Math.abs(h)%palette.length];
+}
+
+function initials(name) {
+  return name.split(' ').slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+}
+
+function getFiltered() {
+  return DATA.filter(m => {
+    if (activeFilter !== 'ALL' && m.platform !== activeFilter) return false;
+    return true;
+  });
+}
+
+function matchesSearch(m) {
+  if (!searchTerm || !searchTerm.trim()) return false;
+  const q = searchTerm.trim().toLowerCase();
+  return m.name.toLowerCase().includes(q) || (m.role||'').toLowerCase().includes(q);
+}
+
+function render() {
+  const data = getFiltered();
+  const container = document.getElementById('mapContainer');
+  container.innerHTML = '';
+
+  // Group: platform → team → members
+  const platforms = {};
+  data.forEach(m => {
+    const p = m.platform || '';
+    const t = m.team || '__none__';
+    if (!platforms[p]) platforms[p] = {};
+    if (!platforms[p][t]) platforms[p][t] = {vertical: m.vertical||'', members:[]};
+    platforms[p][t].members.push(m);
+  });
+
+  // Also-in ghost cards
+  data.forEach(m => {
+    if (!m.alsoIn || !m.alsoIn.length) return;
+    m.alsoIn.forEach(extraTeam => {
+      const p = m.platform || '';
+      if (!platforms[p]) platforms[p] = {};
+      if (!platforms[p][extraTeam]) platforms[p][extraTeam] = {vertical:'', members:[]};
+      const ghost = {...m, _ghost:true, _ghostTeam: extraTeam, _homeTeam: m.team};
+      platforms[p][extraTeam].members.push(ghost);
+    });
+  });
+
+  const platformOrder = ['ADX','TMT','DMX','FMS',''];
+  platformOrder.forEach(p => {
+    if (!platforms[p]) return;
+    const teams = platforms[p];
+    const totalMembers = Object.values(teams).reduce((acc,t)=>acc+t.members.filter(m=>!m._ghost&&!m.placeholder).length,0);
+
+    const section = document.createElement('div');
+    section.className = 'platform-row';
+
+    const header = document.createElement('div');
+    header.className = `platform-header ${PLATFORM_COLORS[p]||'unassigned'}`;
+    header.innerHTML = `
+      <span class="platform-name">${PLATFORM_LABELS[p]||p}</span>
+      <span class="platform-stakeholder" id="ph-stk-${p||'u'}" style="cursor:pointer" title="Click to edit" onclick="editStakeholder(event,'${p}')">${getStakeholder(p)}</span>
+      <span class="platform-count">${totalMembers}</span>
+      <span class="platform-toggle" id="ptog-${p||'u'}">▾</span>
+    `;
+    header.addEventListener('click', (e) => {
+      if (e.target.closest('.platform-stakeholder')) return;
+      section.classList.toggle('platform-collapsed');
+      const tog = document.getElementById(`ptog-${p||'u'}`);
+      if (tog) tog.classList.toggle('collapsed');
+    });
+
+    const body = document.createElement('div');
+    body.className = 'platform-body';
+
+    Object.entries(teams).forEach(([teamName, teamData]) => {
+      const col = document.createElement('div');
+      col.className = 'team-col';
+
+      const vert = teamData.vertical && teamData.vertical !== p && teamData.vertical !== teamName ? teamData.vertical : '';
+      const displayName = teamName === '__none__' ? 'Unassigned' : teamName;
+      const colLabel = vert ? `<span class="team-col-name">${displayName}</span><span class="team-col-sep" style="color:var(--gray-300);margin:0 3px">/</span><span class="team-col-vertical">${vert}</span>` : `<span class="team-col-name">${displayName}</span>`;
+      col.innerHTML = `<div class="team-col-header">${colLabel}</div><div class="team-cards" id="tc-${p}-${teamName.replace(/\W/g,'_')}"></div>`;
+
+      const cardsWrap = col.querySelector('.team-cards');
+
+      const visibleMembers = teamData.members.filter(m => !m.placeholder);
+      if (visibleMembers.length === 0) {
+        cardsWrap.innerHTML = `<div class="empty-team">empty</div>`;
+      } else {
+        const sorted = [...visibleMembers].sort((a, b) => {
+          const score = m => {
+            let s = 0;
+            if (m.alsoIn && m.alsoIn.length > 0) s += 10;
+            if (m._ghost) s += 10;
+            const r = (m.role || '').toLowerCase();
+            if (r.includes('lead') || r.includes('manager') || r.includes('head')) s += 5;
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        sorted.forEach(m => {
+          const card = document.createElement('div');
+          const isMulti = m._ghost || (m.alsoIn && m.alsoIn.length > 0);
+          const isTA = m.type === 'triparc';
+          const isMatch = matchesSearch(m);
+          const isarch = isArchived(m);
+          card.className = `member-card${isTA?' triparc':''}${isMulti?' multi-team':''}${m.leaving?' leaving':''}${isMatch?' search-match':''}${isarch?' archived-card':''}`;
+          card.id = 'mc-' + m.name.replace(/\s+/g,'-') + (m._ghost ? '-ghost-' + (m._ghostTeam||'').replace(/\s+/g,'-') : '');
+          card.dataset.member = JSON.stringify(m);
+
+          const avatarBg = isTA ? '#0d5c3a' : nameToColor(m.name);
+          const taTag = isTA ? `<span class="ta-tag">TA</span>` : '';
+          const multiTag = (isMulti && !m._ghost) ? m.alsoIn.map(t => `<span class="also-tag">also: ${t}</span>`).join('') : '';
+          const ghostTag = m._ghost ? `<span class="also-tag">also: ${m._homeTeam||m.team}</span>` : '';
+
+          const allTags = [taTag, multiTag, ghostTag].filter(Boolean).join('');
+          const tagsRow = allTags ? `<div class="member-card-tags">${allTags}</div>` : '';
+          card.innerHTML = `
+            <div class="member-card-top">
+              <div class="member-avatar" style="background:${avatarBg}">${initials(m.name)}</div>
+              <div class="member-info">
+                <div class="member-name">${m.name}</div>
+                <div class="member-role">${m.role||'—'}</div>
+              </div>
+              <button class="card-edit-btn" title="Edit">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </button>
+            </div>
+            ${tagsRow}
+          `;
+
+          const editBtn = card.querySelector('.card-edit-btn');
+          editBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const realIdx = DATA.findIndex(d => d.name === m.name);
+            openModal(realIdx);
+          });
+
+          card.addEventListener('mouseenter', (e) => showPopup(e, m));
+          card.addEventListener('mouseleave', hidePopup);
+
+          cardsWrap.appendChild(card);
+        });
+      }
+
+      body.appendChild(col);
+    });
+
+    section.appendChild(header);
+    section.appendChild(body);
+    container.appendChild(section);
+  });
+
+  renderArchive();
+  updateCount();
+
+  // Apply search highlight after DOM is built
+  if (searchTerm) {
+    const q = searchTerm.toLowerCase();
+    document.querySelectorAll('.member-card').forEach(card => {
+      const nameEl = card.querySelector('.member-name');
+      if (nameEl && nameEl.textContent.toLowerCase().includes(q)) {
+        card.classList.add('search-match');
+      }
+    });
+  }
+}
+
+const stakeholderMap = {ADX:'Rochelle · Nicholas · Jason',DMX:'Alex',TMT:'Leo',FMS:'Rochelle','':`—`};
+function getStakeholder(p) { return stakeholderMap[p]||''; }
+function editStakeholder(e, p) {
+  e.stopPropagation();
+  const span = document.getElementById(`ph-stk-${p||'u'}`);
+  if (!span) return;
+  const inp = document.createElement('input');
+  inp.value = stakeholderMap[p]||'';
+  inp.style.cssText = 'background:rgba(255,255,255,0.15);border:none;border-bottom:1px solid rgba(255,255,255,0.5);color:rgba(255,255,255,0.9);outline:none;font-family:var(--font);font-size:11px;width:180px;';
+  span.replaceWith(inp);
+  inp.focus(); inp.select();
+  const commit = () => { stakeholderMap[p] = inp.value.trim(); render(); };
+  inp.addEventListener('blur', commit);
+  inp.addEventListener('keydown', ev => { if(ev.key==='Enter') inp.blur(); });
+}
+
+function renderArchive() {
+  const archived = DATA.filter(isArchived);
+  const body = document.getElementById('archiveBody');
+  const count = document.getElementById('archiveCount');
+  count.textContent = archived.length ? `${archived.length} members` : '';
+  body.innerHTML = '';
+  archived.forEach(m => {
+    const card = document.createElement('div');
+    card.className = 'archive-card';
+    card.innerHTML = `
+      <div class="archive-av" style="background:${nameToColor(m.name)}">${initials(m.name)}</div>
+      <div class="archive-info">
+        <div class="archive-name">${m.name}</div>
+        <div class="archive-meta">${m.role||''} · stopped ${m.stopDate}</div>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(DATA.indexOf(m)));
+    body.appendChild(card);
+  });
+  document.getElementById('archiveSection').style.display = 'none';
+}
+
+function updateCount() {
+  const active = DATA.filter(m => !isArchived(m) && !m.placeholder).length;
+  document.getElementById('totalCount').textContent = `${active} members`;
+}
+
+function toggleArchive() {
+  const body = document.getElementById('archiveBody');
+  const tog = document.getElementById('archiveToggle');
+  body.classList.toggle('open');
+  tog.classList.toggle('open');
+}
+
+// POPUP
+const popup = document.getElementById('popup');
+let popTimeout;
+function showPopup(e, m) {
+  clearTimeout(popTimeout);
+  const stk = m.stakeholder ? `<div class="popup-row"><span class="popup-label">Stakeholder</span><span class="popup-val">${m.stakeholder}</span></div>` : '';
+  const loc = m.location ? `<div class="popup-row"><span class="popup-label">Location</span><span class="popup-val">${m.location}</span></div>` : '';
+  const start = m.startDate ? `<div class="popup-row"><span class="popup-label">Start</span><span class="popup-val">${m.startDate}</span></div>` : '';
+  const stop = m.stopDate ? `<div class="popup-row"><span class="popup-label">Stop</span><span class="popup-val">${m.stopDate}</span></div>` : '';
+  const leaving = m.leaving ? `<div class="popup-warning">⚠ Leaving project</div>` : '';
+  const typeB = m.type==='triparc' ? `<span class="popup-badge pb-green">TripArc</span>` : `<span class="popup-badge pb-yellow">Andersen</span>`;
+  const multi = (m.alsoIn&&m.alsoIn.length) ? `<div class="popup-row"><span class="popup-label">Also in</span><span class="popup-val">${m.alsoIn.join(', ')}</span></div>` : '';
+  popup.innerHTML = `
+    <div class="popup-name">${m.name} ${typeB}</div>
+    <div class="popup-row"><span class="popup-label">Role</span><span class="popup-val">${m.role||'—'}</span></div>
+    <div class="popup-row"><span class="popup-label">Platform</span><span class="popup-val">${m.platform||'—'}</span></div>
+    <div class="popup-row"><span class="popup-label">Team</span><span class="popup-val">${m.team||'—'}</span></div>
+    ${m.vertical?`<div class="popup-row"><span class="popup-label">Vertical</span><span class="popup-val">${m.vertical}</span></div>`:''}
+    ${stk}${multi}${loc}${start}${stop}${leaving}
+  `;
+  positionPopup(e);
+  popup.classList.add('visible');
+}
+function hidePopup() {
+  popTimeout = setTimeout(() => popup.classList.remove('visible'), 100);
+}
+function positionPopup(e) {
+  const pw=240,ph=220,vw=window.innerWidth,vh=window.innerHeight;
+  let x=e.clientX+14, y=e.clientY-20;
+  if (x+pw>vw-10) x=e.clientX-pw-14;
+  if (y+ph>vh-10) y=vh-ph-10;
+  if (y<10) y=10;
+  popup.style.left=x+'px'; popup.style.top=y+'px';
+}
+
+// MODAL
+function openModal(idx=-1) {
+  editingIndex = idx;
+  alsoInList = [];
+  const m = idx>=0 ? DATA[idx] : null;
+  document.getElementById('modalTitle').textContent = m ? 'Edit member' : 'Add team member';
+  document.getElementById('f-name').value = m?.name||'';
+  document.getElementById('f-role').value = m?.role||'';
+  document.getElementById('f-platform').value = m?.platform||'';
+  document.getElementById('f-type').value = m?.type||'andersen';
+  document.getElementById('f-vertical').value = m?.vertical||'';
+  document.getElementById('f-team').value = m?.team||'';
+  document.getElementById('f-stakeholder').value = m?.stakeholder||'';
+  document.getElementById('f-start').value = m?.startDate||'';
+  document.getElementById('f-stop').value = m?.stopDate||'';
+  document.getElementById('f-location').value = m?.location||'';
+  document.getElementById('f-leaving').checked = m?.leaving||false;
+  alsoInList = m?.alsoIn ? [...m.alsoIn] : [];
+  renderAlsoIn();
+  document.getElementById('btnDelete').style.display = idx>=0 ? 'block' : 'none';
+  document.getElementById('modalOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('f-name').focus(),100);
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function renderAlsoIn() {
+  const list = document.getElementById('f-also-list');
+  list.innerHTML = '';
+  alsoInList.forEach((t,i) => {
+    const pill = document.createElement('div');
+    pill.className = 'also-in-pill active';
+    pill.innerHTML = `${t} <span class="pill-x" onclick="removeAlsoIn(${i})">✕</span>`;
+    list.appendChild(pill);
+  });
+}
+
+function addAlsoIn() {
+  const inp = document.getElementById('f-also-input');
+  const v = inp.value.trim();
+  if (v && !alsoInList.includes(v)) { alsoInList.push(v); renderAlsoIn(); }
+  inp.value = '';
+}
+
+function removeAlsoIn(i) { alsoInList.splice(i,1); renderAlsoIn(); }
+
+function saveMember() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) { document.getElementById('f-name').focus(); return; }
+  const m = {
+    name,
+    role: document.getElementById('f-role').value.trim(),
+    platform: document.getElementById('f-platform').value,
+    type: document.getElementById('f-type').value,
+    vertical: document.getElementById('f-vertical').value.trim(),
+    team: document.getElementById('f-team').value.trim(),
+    stakeholder: document.getElementById('f-stakeholder').value.trim(),
+    startDate: document.getElementById('f-start').value,
+    stopDate: document.getElementById('f-stop').value,
+    location: document.getElementById('f-location').value.trim(),
+    leaving: document.getElementById('f-leaving').checked,
+    alsoIn: [...alsoInList],
+  };
+  if (editingIndex>=0) DATA[editingIndex]=m;
+  else DATA.push(m);
+  saveData();
+  closeModal();
+  render();
+}
+
+function deleteMember() {
+  if (editingIndex<0) return;
+  if (!confirm(`Remove ${DATA[editingIndex].name}?`)) return;
+  DATA.splice(editingIndex,1);
+  saveData();
+  closeModal();
+  render();
+}
+
+function setFilter(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.className = 'filter-btn';
+    if (b===btn) b.classList.add(f==='ALL'?'active':'active-'+f.toLowerCase());
+  });
+  render();
+}
+
+function handleSearch(v) {
+  searchTerm = v.trim();
+  render();
+}
+
+function importFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const text = ev.target.result;
+      if (file.name.endsWith('.json')) {
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed)) {
+          if (!confirm('Import ' + parsed.length + ' members? This will replace current data.')) return;
+          DATA = parsed;
+          saveData();
+          render();
+          return;
+        }
+      }
+      // CSV import
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      const headers = lines[0].split(',').map(h => h.replace(/"/g,'').trim().toLowerCase());
+      const nameIdx = headers.findIndex(h => h.includes('name'));
+      const roleIdx = headers.findIndex(h => h.includes('role'));
+      const platformIdx = headers.findIndex(h => h.includes('platform'));
+      const typeIdx = headers.findIndex(h => h.includes('type'));
+      const vertIdx = headers.findIndex(h => h.includes('vertical'));
+      const teamIdx = headers.findIndex(h => h.includes('team'));
+      const stkIdx = headers.findIndex(h => h.includes('stakeholder'));
+      const locIdx = headers.findIndex(h => h.includes('location'));
+      const startIdx = headers.findIndex(h => h.includes('start'));
+      const stopIdx = headers.findIndex(h => h.includes('stop'));
+      const alsoIdx = headers.findIndex(h => h.includes('also'));
+
+      const parseCell = (row, idx) => idx >= 0 ? (row[idx]||'').replace(/^"|"$/g,'').trim() : '';
+
+      const imported = lines.slice(1).map(line => {
+        const row = line.match(/(".*?"|[^,]+|(?<=,)(?=,)|^(?=,)|(?<=,)$)/g) || line.split(',');
+        return {
+          name: parseCell(row, nameIdx),
+          role: parseCell(row, roleIdx),
+          platform: parseCell(row, platformIdx),
+          type: parseCell(row, typeIdx) || 'andersen',
+          vertical: parseCell(row, vertIdx),
+          team: parseCell(row, teamIdx),
+          stakeholder: parseCell(row, stkIdx),
+          location: parseCell(row, locIdx),
+          startDate: parseCell(row, startIdx),
+          stopDate: parseCell(row, stopIdx),
+          leaving: false,
+          alsoIn: parseCell(row, alsoIdx).split(';').map(s=>s.trim()).filter(Boolean),
+        };
+      }).filter(m => m.name && !m.name.startsWith('__'));
+
+      if (!imported.length) { alert('No valid rows found in file.'); return; }
+      if (!confirm('Import ' + imported.length + ' members? This will replace current data.')) return;
+      DATA = imported;
+      saveData();
+      render();
+    } catch(err) {
+      alert('Import failed: ' + err.message);
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function exportCSV() {
+  const headers = ['Name','Role','Platform','Type','Vertical','Team','Stakeholder','Location','Start','Stop','Status','AlsoIn'];
+  const rows = DATA.filter(m=>!m.placeholder).map(m=>[
+    m.name, m.role, m.platform||'', m.type||'andersen', m.vertical||'', m.team||'',
+    m.stakeholder||'', m.location||'', m.startDate||'', m.stopDate||'',
+    isArchived(m)?'Archived':(m.leaving?'Leaving':'Active'),
+    (m.alsoIn||[]).join('; ')
+  ]);
+  const csv = [headers,...rows].map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'TripArc_Andersen_Team.csv';
+  a.click();
+}
+
+// Clock
+function updateClock() {
+  const now = new Date();
+  document.getElementById('liveClock').textContent = now.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}) + ' ' + now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+}
+
+// Close on overlay click
+document.getElementById('modalOverlay').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+// Init
+loadData();
+render();
+updateClock();
+setInterval(updateClock, 30000);
+setInterval(() => { render(); }, 60000); // re-check archive every minute
+</script>
+</body>
+</html>
